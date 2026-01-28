@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+  version="1.0"
+  class="in-text"
+  default-locale="pt-BR">
+
+  <info>
+    <title>UFSM – ABNT NBR 6023:2025</title>
+    <title-short>UFSM-ABNT</title-short>
+    <id>http://www.ufsm.br/styles/abnt-6023-2025</id>
+    <author>
+      <name>Universidade Federal de Santa Maria</name>
+    </author>
+    <category citation-format="author-date"/>
+    <summary>Estilo ABNT adaptado ao Manual da UFSM</summary>
+    <updated>2026-01-01</updated>
+  </info>
+
+  <locale xml:lang="pt-BR">
+    <terms>
+      <term name="month-01">janeiro</term>
+      <term name="month-02">fevereiro</term>
+      <term name="month-03">março</term>
+      <term name="month-04">abril</term>
+      <term name="month-05">maio</term>
+      <term name="month-06">junho</term>
+      <term name="month-07">julho</term>
+      <term name="month-08">agosto</term>
+      <term name="month-09">setembro</term>
+      <term name="month-10">outubro</term>
+      <term name="month-11">novembro</term>
+      <term name="month-12">dezembro</term>
+    </terms>
+  </locale>
+
+  <!-- AUTOR -->
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" delimiter="; ">
+        <name-part name="family" text-case="uppercase"/>
+        <name-part name="given"/>
+      </name>
+    </names>
+  </macro>
+
+  <!-- ANO -->
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <!-- TÍTULO -->
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <!-- EDITORA -->
+  <macro name="publisher">
+    <text variable="publisher-place" suffix=": "/>
+    <text variable="publisher" suffix=", "/>
+    <text macro="year"/>
+  </macro>
+
+  <!-- ACESSO -->
+  <macro name="access">
+    <text value="Disponível em: "/>
+    <text variable="URL" suffix=". "/>
+    <text value="Acesso em: "/>
+    <date variable="accessed">
+      <date-part name="day" suffix=" "/>
+      <date-part name="month" suffix=" "/>
+      <date-part name="year" suffix="."/>
+    </date>
+  </macro>
+
+  <!-- CITAÇÃO -->
+  <citation et-al-min="4" et-al-use-first="1">
+    <layout prefix="(" suffix=")">
+      <text macro="author"/>
+      <text value=", "/>
+      <text macro="year"/>
+    </layout>
+  </citation>
+
+  <!-- REFERÊNCIAS -->
+  <bibliography>
+    <layout>
+
+      <!-- TESE -->
+      <choose>
+        <if type="thesis">
+          <text macro="author" suffix=". "/>
+          <text macro="title" suffix=". "/>
+          <text macro="year" suffix=". "/>
+          <text value="Tese (Doutorado) – Universidade Federal de Santa Maria, Santa Maria, RS, "/>
+          <text macro="year" suffix="."/>
+        </if>
+
+        <!-- ARTIGO -->
+        <else-if type="article-journal">
+          <text macro="author" suffix=". "/>
+          <text macro="title" suffix=". "/>
+          <text variable="container-title" suffix=", "/>
+          <text variable="publisher-place" suffix=", "/>
+          <text variable="page" suffix=", "/>
+          <text macro="year" suffix=". "/>
+          <text variable="ISSN" prefix="ISSN " suffix=". "/>
+          <text macro="access"/>
+        </else-if>
+
+        <!-- PADRÃO -->
+        <else>
+          <text macro="author" suffix=". "/>
+          <text macro="title" suffix=". "/>
+          <text macro="publisher" suffix=". "/>
+          <text macro="access"/>
+        </else>
+
+      </choose>
+    </layout>
+  </bibliography>
+
+</style>
